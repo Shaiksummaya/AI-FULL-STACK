@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "OptiCrop"
+version = "1.0.0"
+id = "artifacts/opticrop"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19763
+
+[services.development]
+run = "pnpm --filter @workspace/opticrop run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/opticrop", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/opticrop/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19763"
+BASE_PATH = "/"

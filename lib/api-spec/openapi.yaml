@@ -3,13 +3,29 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: OptiCrop API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: users
+    description: User profile operations
+  - name: crops
+    description: Crop reference data
+  - name: predictions
+    description: Crop recommendation predictions
+  - name: suitability
+    description: Crop suitability analysis
+  - name: analytics
+    description: Data visualization and model analytics
+  - name: dashboard
+    description: Dashboard summary data
+  - name: contact
+    description: Contact form
+  - name: admin
+    description: Admin panel operations
 paths:
   /healthz:
     get:
@@ -24,6 +40,293 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /users/me:
+    get:
+      operationId: getCurrentUser
+      tags: [users]
+      summary: Get the current authenticated user profile (JIT-provisioned)
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          description: Not authenticated
+
+  /crops:
+    get:
+      operationId: listCrops
+      tags: [crops]
+      summary: List all reference crops with ideal growing conditions
+      responses:
+        "200":
+          description: List of crops
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Crop"
+
+  /crops/{name}:
+    get:
+      operationId: getCrop
+      tags: [crops]
+      summary: Get a single crop's reference data by name
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Crop detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Crop"
+        "404":
+          description: Crop not found
+
+  /predictions:
+    get:
+      operationId: listPredictions
+      tags: [predictions]
+      summary: List the current user's prediction history
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: crop
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of predictions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Prediction"
+        "401":
+          description: Not authenticated
+    post:
+      operationId: createPrediction
+      tags: [predictions]
+      summary: Run the crop recommendation model and store the prediction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PredictionInput"
+      responses:
+        "201":
+          description: Created prediction with recommendation detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Prediction"
+        "400":
+          description: Invalid input
+        "401":
+          description: Not authenticated
+
+  /predictions/{id}:
+    delete:
+      operationId: deletePrediction
+      tags: [predictions]
+      summary: Delete a prediction owned by the current user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          description: Not authenticated
+        "404":
+          description: Prediction not found
+
+  /suitability:
+    post:
+      operationId: analyzeSuitability
+      tags: [suitability]
+      summary: Compare entered soil/climate conditions against a chosen crop's ideal profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SuitabilityInput"
+      responses:
+        "200":
+          description: Suitability analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuitabilityResult"
+        "400":
+          description: Invalid input
+        "404":
+          description: Crop not found
+
+  /analytics:
+    get:
+      operationId: getAnalytics
+      tags: [analytics]
+      summary: Aggregate dataset and model analytics for charts
+      responses:
+        "200":
+          description: Analytics bundle
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Analytics"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard overview data for the current user
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+        "401":
+          description: Not authenticated
+
+  /contact:
+    post:
+      operationId: createContactMessage
+      tags: [contact]
+      summary: Submit the contact form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactMessageInput"
+      responses:
+        "201":
+          description: Message stored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactMessage"
+        "400":
+          description: Invalid input
+
+  /admin/users:
+    get:
+      operationId: listAdminUsers
+      tags: [admin]
+      summary: List all users (admin only)
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserProfile"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Not an admin
+
+  /admin/users/{id}:
+    delete:
+      operationId: deleteAdminUser
+      tags: [admin]
+      summary: Delete a user (admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          description: Not authenticated
+        "403":
+          description: Not an admin
+        "404":
+          description: User not found
+
+  /admin/predictions:
+    get:
+      operationId: listAdminPredictions
+      tags: [admin]
+      summary: List all predictions across all users (admin only)
+      responses:
+        "200":
+          description: List of predictions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Prediction"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Not an admin
+
+  /admin/messages:
+    get:
+      operationId: listAdminMessages
+      tags: [admin]
+      summary: List all contact messages (admin only)
+      responses:
+        "200":
+          description: List of contact messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContactMessage"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Not an admin
+
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Get platform-wide statistics (admin only)
+      responses:
+        "200":
+          description: Admin statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Not an admin
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +337,471 @@ components:
       required:
         - status
 
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        clerkUserId:
+          type: string
+        email:
+          type: string
+        name:
+          type: ["string", "null"]
+        role:
+          type: string
+          enum: [user, admin]
+        predictionCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - clerkUserId
+        - email
+        - name
+        - role
+        - predictionCount
+        - createdAt
+
+    Crop:
+      type: object
+      properties:
+        name:
+          type: string
+        idealNitrogen:
+          type: number
+        idealPhosphorus:
+          type: number
+        idealPotassium:
+          type: number
+        idealTemperature:
+          type: number
+        idealHumidity:
+          type: number
+        idealPh:
+          type: number
+        idealRainfall:
+          type: number
+        season:
+          type: string
+        waterRequirement:
+          type: string
+        fertilizerSuggestion:
+          type: string
+        cultivationTips:
+          type: string
+        expectedYield:
+          type: string
+        farmingPractices:
+          type: string
+      required:
+        - name
+        - idealNitrogen
+        - idealPhosphorus
+        - idealPotassium
+        - idealTemperature
+        - idealHumidity
+        - idealPh
+        - idealRainfall
+        - season
+        - waterRequirement
+        - fertilizerSuggestion
+        - cultivationTips
+        - expectedYield
+        - farmingPractices
+
+    PredictionInput:
+      type: object
+      properties:
+        nitrogen:
+          type: number
+        phosphorus:
+          type: number
+        potassium:
+          type: number
+        temperature:
+          type: number
+        humidity:
+          type: number
+        ph:
+          type: number
+        rainfall:
+          type: number
+      required:
+        - nitrogen
+        - phosphorus
+        - potassium
+        - temperature
+        - humidity
+        - ph
+        - rainfall
+
+    Prediction:
+      type: object
+      properties:
+        id:
+          type: integer
+        nitrogen:
+          type: number
+        phosphorus:
+          type: number
+        potassium:
+          type: number
+        temperature:
+          type: number
+        humidity:
+          type: number
+        ph:
+          type: number
+        rainfall:
+          type: number
+        recommendedCrop:
+          type: string
+        confidence:
+          type: number
+        suitableSeason:
+          type: string
+        waterRequirement:
+          type: string
+        fertilizerSuggestion:
+          type: string
+        cultivationTips:
+          type: string
+        expectedYield:
+          type: string
+        farmingPractices:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - nitrogen
+        - phosphorus
+        - potassium
+        - temperature
+        - humidity
+        - ph
+        - rainfall
+        - recommendedCrop
+        - confidence
+        - suitableSeason
+        - waterRequirement
+        - fertilizerSuggestion
+        - cultivationTips
+        - expectedYield
+        - farmingPractices
+        - createdAt
+
+    SuitabilityInput:
+      type: object
+      properties:
+        crop:
+          type: string
+        nitrogen:
+          type: number
+        phosphorus:
+          type: number
+        potassium:
+          type: number
+        temperature:
+          type: number
+        humidity:
+          type: number
+        ph:
+          type: number
+        rainfall:
+          type: number
+      required:
+        - crop
+        - nitrogen
+        - phosphorus
+        - potassium
+        - temperature
+        - humidity
+        - ph
+        - rainfall
+
+    SuitabilityResult:
+      type: object
+      properties:
+        crop:
+          type: string
+        suitabilityScore:
+          type: number
+        soilCompatibility:
+          type: number
+        climateCompatibility:
+          type: number
+        expectedProductivity:
+          type: string
+        suggestions:
+          type: array
+          items:
+            type: string
+      required:
+        - crop
+        - suitabilityScore
+        - soilCompatibility
+        - climateCompatibility
+        - expectedProductivity
+        - suggestions
+
+    ModelScore:
+      type: object
+      properties:
+        model:
+          type: string
+        accuracy:
+          type: number
+      required:
+        - model
+        - accuracy
+
+    FeatureImportance:
+      type: object
+      properties:
+        feature:
+          type: string
+        importance:
+          type: number
+      required:
+        - feature
+        - importance
+
+    HistogramBucket:
+      type: object
+      properties:
+        bucket:
+          type: string
+        count:
+          type: integer
+      required:
+        - bucket
+        - count
+
+    CropCount:
+      type: object
+      properties:
+        crop:
+          type: string
+        count:
+          type: integer
+      required:
+        - crop
+        - count
+
+    CorrelationCell:
+      type: object
+      properties:
+        featureX:
+          type: string
+        featureY:
+          type: string
+        correlation:
+          type: number
+      required:
+        - featureX
+        - featureY
+        - correlation
+
+    Analytics:
+      type: object
+      properties:
+        bestModel:
+          type: string
+        modelAccuracy:
+          type: number
+        modelComparison:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelScore"
+        featureImportance:
+          type: array
+          items:
+            $ref: "#/components/schemas/FeatureImportance"
+        cropDistribution:
+          type: array
+          items:
+            $ref: "#/components/schemas/CropCount"
+        temperatureDistribution:
+          type: array
+          items:
+            $ref: "#/components/schemas/HistogramBucket"
+        rainfallDistribution:
+          type: array
+          items:
+            $ref: "#/components/schemas/HistogramBucket"
+        npkAverages:
+          type: object
+          properties:
+            nitrogen:
+              type: number
+            phosphorus:
+              type: number
+            potassium:
+              type: number
+          required:
+            - nitrogen
+            - phosphorus
+            - potassium
+        correlationHeatmap:
+          type: array
+          items:
+            $ref: "#/components/schemas/CorrelationCell"
+      required:
+        - bestModel
+        - modelAccuracy
+        - modelComparison
+        - featureImportance
+        - cropDistribution
+        - temperatureDistribution
+        - rainfallDistribution
+        - npkAverages
+        - correlationHeatmap
+
+    DashboardSummary:
+      type: object
+      properties:
+        totalUsers:
+          type: integer
+        totalPredictions:
+          type: integer
+        modelAccuracy:
+          type: number
+        recentPredictions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Prediction"
+        cropDistribution:
+          type: array
+          items:
+            $ref: "#/components/schemas/CropCount"
+        weather:
+          $ref: "#/components/schemas/WeatherInfo"
+        soilHealth:
+          $ref: "#/components/schemas/SoilHealth"
+        latestActivities:
+          type: array
+          items:
+            type: string
+      required:
+        - totalUsers
+        - totalPredictions
+        - modelAccuracy
+        - recentPredictions
+        - cropDistribution
+        - weather
+        - soilHealth
+        - latestActivities
+
+    WeatherInfo:
+      type: object
+      properties:
+        location:
+          type: string
+        temperature:
+          type: number
+        humidity:
+          type: number
+        rainfall:
+          type: number
+        condition:
+          type: string
+      required:
+        - location
+        - temperature
+        - humidity
+        - rainfall
+        - condition
+
+    SoilHealth:
+      type: object
+      properties:
+        status:
+          type: string
+        score:
+          type: number
+        nitrogen:
+          type: number
+        phosphorus:
+          type: number
+        potassium:
+          type: number
+        ph:
+          type: number
+      required:
+        - status
+        - score
+        - nitrogen
+        - phosphorus
+        - potassium
+        - ph
+
+    ContactMessageInput:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+        subject:
+          type: string
+          minLength: 1
+        message:
+          type: string
+          minLength: 1
+      required:
+        - name
+        - email
+        - subject
+        - message
+
+    ContactMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - email
+        - subject
+        - message
+        - createdAt
+
+    AdminStats:
+      type: object
+      properties:
+        totalUsers:
+          type: integer
+        totalPredictions:
+          type: integer
+        totalMessages:
+          type: integer
+        modelAccuracy:
+          type: number
+        predictionsPerCrop:
+          type: array
+          items:
+            $ref: "#/components/schemas/CropCount"
+      required:
+        - totalUsers
+        - totalPredictions
+        - totalMessages
+        - modelAccuracy
+        - predictionsPerCrop

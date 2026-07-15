@@ -1,0 +1,2 @@
+- [Adapting a Python/Flask spec to this stack](spec-stack-adaptation.md) — when a spec assumes a different stack (e.g. Flask/scikit-learn), confirm with the user then rebuild the same feature set natively; don't introduce a second runtime.
+- [Drizzle schema changes need a lib rebuild](drizzle-schema-lib-rebuild.md) — new exports from `lib/db/src/schema` don't show up to consumers until the lib's TS project reference build is refreshed.
