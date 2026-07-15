@@ -1,0 +1,396 @@
+# Build a Complete AI-Powered Full-Stack Web Application
+
+You are an expert Python, Machine Learning, and Flask developer. Build a complete, production-ready project called **OptiCrop – Smart Agricultural Production Optimization Engine**. The project must be fully functional, well-structured, and ready for GitHub deployment without placeholders or incomplete code.
+
+## Project Objective
+
+Develop an AI-powered agricultural platform that helps farmers, researchers, and policymakers make data-driven decisions by recommending the most suitable crop based on soil nutrients and environmental conditions.
+
+The application should support:
+
+* Crop Recommendation
+* Crop Suitability Analysis
+* Data Visualization
+* User Authentication
+* Dashboard
+* Prediction History
+* Research Insights
+* Contact Page
+
+---
+
+# Technology Stack
+
+Backend
+
+* Python 3
+* Flask
+* Flask-Login
+* Flask-WTF
+* SQLAlchemy
+* SQLite
+
+Machine Learning
+
+* Pandas
+* NumPy
+* Scikit-learn
+* Joblib
+* Matplotlib
+* Seaborn
+
+Frontend
+
+* HTML5
+* CSS3
+* JavaScript
+* Bootstrap 5
+* Chart.js
+* Font Awesome
+
+---
+
+# Dataset
+
+Use the Crop Recommendation Dataset.
+
+Columns:
+
+* Nitrogen
+* Phosphorus
+* Potassium
+* Temperature
+* Humidity
+* pH
+* Rainfall
+* Label (Crop)
+
+If the dataset is unavailable, generate a sample dataset with realistic values so the application works immediately.
+
+---
+
+# Machine Learning Module
+
+Implement complete preprocessing.
+
+Handle missing values.
+
+Perform exploratory data analysis.
+
+Train multiple models:
+
+* Random Forest
+* Decision Tree
+* KNN
+* Support Vector Machine
+* Logistic Regression
+
+Compare model accuracy.
+
+Automatically choose the best-performing model.
+
+Save the trained model as:
+
+model.pkl
+
+Display model accuracy inside the dashboard.
+
+---
+
+# Authentication
+
+Create complete authentication.
+
+Signup
+
+Login
+
+Logout
+
+Forgot Password (demo)
+
+Session Management
+
+Password hashing
+
+---
+
+# Home Page
+
+Professional landing page with:
+
+Hero section
+
+About OptiCrop
+
+Features
+
+Benefits
+
+Working Process
+
+Statistics
+
+Testimonials
+
+FAQ
+
+Team
+
+Contact
+
+Footer
+
+---
+
+# Dashboard
+
+Create a professional dashboard displaying:
+
+Total Users
+
+Total Predictions
+
+Model Accuracy
+
+Recent Predictions
+
+Prediction Statistics
+
+Crop Distribution
+
+Interactive Charts
+
+Weather Information (dummy API if needed)
+
+Soil Health Card
+
+Latest Activities
+
+---
+
+# Crop Recommendation
+
+Create a prediction page.
+
+Inputs:
+
+Nitrogen
+
+Phosphorus
+
+Potassium
+
+Temperature
+
+Humidity
+
+pH
+
+Rainfall
+
+After prediction display:
+
+Recommended Crop
+
+Confidence Percentage
+
+Suitable Season
+
+Water Requirement
+
+Fertilizer Suggestion
+
+Cultivation Tips
+
+Expected Yield
+
+Recommended Farming Practices
+
+Store every prediction inside the database.
+
+---
+
+# Crop Suitability Analysis
+
+Allow users to select any crop.
+
+Compare entered conditions with ideal crop conditions.
+
+Display:
+
+Suitability Score
+
+Soil Compatibility
+
+Climate Compatibility
+
+Suggestions
+
+Expected Productivity
+
+---
+
+# Data Visualization
+
+Create beautiful charts.
+
+Crop Distribution
+
+Feature Correlation Heatmap
+
+Temperature Distribution
+
+Rainfall Distribution
+
+NPK Analysis
+
+Feature Importance
+
+Accuracy Comparison
+
+Charts should be displayed inside the dashboard.
+
+---
+
+# Prediction History
+
+Authenticated users should view:
+
+Previous Predictions
+
+Search
+
+Filter
+
+Delete Prediction
+
+Export CSV
+
+---
+
+# Admin Panel
+
+Create admin login.
+
+Admin can:
+
+View Users
+
+Delete Users
+
+View Prediction History
+
+Manage Dataset
+
+View Statistics
+
+Export Reports
+
+---
+
+# Contact Page
+
+Working contact form with validation.
+
+Store messages inside the database.
+
+---
+
+# Folder Structure
+
+OptiCrop/
+
+app.py
+
+train_model.py
+
+requirements.txt
+
+README.md
+
+model.pkl
+
+database.db
+
+dataset/
+
+static/
+
+css/
+
+js/
+
+images/
+
+templates/
+
+index.html
+
+login.html
+
+signup.html
+
+dashboard.html
+
+predict.html
+
+history.html
+
+analysis.html
+
+admin.html
+
+contact.html
+
+about.html
+
+profile.html
+
+---
+
+# UI Design
+
+Modern agriculture theme.
+
+Primary color:
+
+Green
+
+Responsive design
+
+Bootstrap 5
+
+Glassmorphism cards
+
+Hover animations
+
+Gradient buttons
+
+Icons
+
+Professional navbar
+
+Dark Mode Toggle
+
+Mobile friendly
+
+---
+
+# Requirements
+
+Generate every file completely.
+
+Do NOT leave placeholders.
+
+Do NOT write TODO comments.
+
+Generate all HTML, CSS, JavaScript, Flask routes, Machine Learning code, SQLAlchemy models, database integration, authentication, and charts.
+
+Create a fully working project that runs using:
+
+pip install -r requirements.txt
+
+python app.py
+
+The application must be ready for GitHub deployment and local execution without requiring additional coding.
